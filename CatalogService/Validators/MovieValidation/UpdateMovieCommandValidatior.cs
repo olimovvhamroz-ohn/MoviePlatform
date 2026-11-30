@@ -1,5 +1,5 @@
 ﻿using FluentValidation;
-using MoviePlatform.CQRS.Movie.Command;
+using MoviePlatform.Application.CQRS.Movie.Command;
 
 namespace MoviePlatform.Validators.MovieValidation;
 

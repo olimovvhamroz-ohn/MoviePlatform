@@ -3,14 +3,17 @@ using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using MoviePlatform.Data;
-using MoviePlatform.Data.Interceptors;
-using MoviePlatform.Grpc;
+using MoviePlatform.Infrastructure.Data;
+using MoviePlatform.Infrastructure.Data.Interceptors;
 using MoviePlatform.Middleware;
 using Scalar.AspNetCore;
+using UserService.Contracts.Services;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddScoped<UserGrpcClient>();
+
+builder.Services.AddUserServiceClient(
+    builder.Configuration["GrpcSettings:UserServiceUrl"]!);
+
 // Database
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 

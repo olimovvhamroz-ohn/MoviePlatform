@@ -1,9 +1,10 @@
-﻿using MagicOnion;
+﻿
+using Engagement.Contracts.Contracts;
+using Engagement.Contracts.DTOs;
+using MagicOnion;
 using MagicOnion.Server;
 using Microsoft.EntityFrameworkCore;
-using MoviePlatform.Data;
-using Shared.Contracts;
-using Shared.DTOs;
+using MoviePlatform.Infrastructure.Data;
 
 namespace MoviePlatform.Grpc;
 
