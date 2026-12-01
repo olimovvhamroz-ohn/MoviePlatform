@@ -98,7 +98,10 @@ namespace MoviePlatform.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Carts");
+                    b.HasIndex("UserId", "MovieId")
+                        .IsUnique();
+
+                    b.ToTable("carts", (string)null);
                 });
 
             modelBuilder.Entity("MoviePlatform.Domain.Entities.CategoryEntity", b =>
@@ -200,6 +203,48 @@ namespace MoviePlatform.Migrations
                         .HasFilter("\"IsDeleted\" = false");
 
                     b.ToTable("movies", (string)null);
+                });
+
+            modelBuilder.Entity("MoviePlatform.Domain.Entities.PurchaseEntity", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("ExpirationDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<long>("MovieId")
+                        .HasColumnType("bigint");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)");
+
+                    b.Property<DateTime>("PurchaseDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MovieId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("purchases", (string)null);
                 });
 
             modelBuilder.Entity("MoviePlatform.Domain.Entities.StudioEntity", b =>
