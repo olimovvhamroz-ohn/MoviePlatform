@@ -37,7 +37,7 @@ namespace MoviePlatform.Migrations
                     b.ToTable("movie_actors", (string)null);
                 });
 
-            modelBuilder.Entity("MoviePlatform.Entities.ActorEntity", b =>
+            modelBuilder.Entity("MoviePlatform.Domain.Entities.ActorEntity", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -73,7 +73,35 @@ namespace MoviePlatform.Migrations
                     b.ToTable("actors", (string)null);
                 });
 
-            modelBuilder.Entity("MoviePlatform.Entities.CategoryEntity", b =>
+            modelBuilder.Entity("MoviePlatform.Domain.Entities.CartEntity", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<long>("MovieId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Carts");
+                });
+
+            modelBuilder.Entity("MoviePlatform.Domain.Entities.CategoryEntity", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -104,7 +132,7 @@ namespace MoviePlatform.Migrations
                     b.ToTable("categories", (string)null);
                 });
 
-            modelBuilder.Entity("MoviePlatform.Entities.MovieEntity", b =>
+            modelBuilder.Entity("MoviePlatform.Domain.Entities.MovieEntity", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -174,7 +202,7 @@ namespace MoviePlatform.Migrations
                     b.ToTable("movies", (string)null);
                 });
 
-            modelBuilder.Entity("MoviePlatform.Entities.StudioEntity", b =>
+            modelBuilder.Entity("MoviePlatform.Domain.Entities.StudioEntity", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -210,28 +238,28 @@ namespace MoviePlatform.Migrations
 
             modelBuilder.Entity("ActorEntityMovieEntity", b =>
                 {
-                    b.HasOne("MoviePlatform.Entities.ActorEntity", null)
+                    b.HasOne("MoviePlatform.Domain.Entities.ActorEntity", null)
                         .WithMany()
                         .HasForeignKey("ActorsId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("MoviePlatform.Entities.MovieEntity", null)
+                    b.HasOne("MoviePlatform.Domain.Entities.MovieEntity", null)
                         .WithMany()
                         .HasForeignKey("MovieEntityId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("MoviePlatform.Entities.MovieEntity", b =>
+            modelBuilder.Entity("MoviePlatform.Domain.Entities.MovieEntity", b =>
                 {
-                    b.HasOne("MoviePlatform.Entities.CategoryEntity", "Category")
+                    b.HasOne("MoviePlatform.Domain.Entities.CategoryEntity", "Category")
                         .WithMany("Movies")
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("MoviePlatform.Entities.StudioEntity", "Studio")
+                    b.HasOne("MoviePlatform.Domain.Entities.StudioEntity", "Studio")
                         .WithMany("Movies")
                         .HasForeignKey("StudioId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -242,12 +270,12 @@ namespace MoviePlatform.Migrations
                     b.Navigation("Studio");
                 });
 
-            modelBuilder.Entity("MoviePlatform.Entities.CategoryEntity", b =>
+            modelBuilder.Entity("MoviePlatform.Domain.Entities.CategoryEntity", b =>
                 {
                     b.Navigation("Movies");
                 });
 
-            modelBuilder.Entity("MoviePlatform.Entities.StudioEntity", b =>
+            modelBuilder.Entity("MoviePlatform.Domain.Entities.StudioEntity", b =>
                 {
                     b.Navigation("Movies");
                 });
