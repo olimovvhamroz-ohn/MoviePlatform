@@ -1,5 +1,5 @@
 ﻿using FluentValidation;
-using MoviePlatform.CQRS.Category.Query;
+using MoviePlatform.Application.CQRS.Category.Query;
 
 namespace MoviePlatform.Validators.CategoryValidation;
 

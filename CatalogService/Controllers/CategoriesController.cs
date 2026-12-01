@@ -1,9 +1,9 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using MoviePlatform.CQRS.Category.Command;
-using MoviePlatform.CQRS.Category.Query;
-using MoviePlatform.DTO.Request;
-using MoviePlatform.DTO.Response;
+using MoviePlatform.Application.CQRS.Category.Command;
+using MoviePlatform.Application.CQRS.Category.Query;
+using MoviePlatform.Application.DTO.Request;
+using MoviePlatform.Application.DTO.Response;
 
 namespace MoviePlatform.Controllers;
 

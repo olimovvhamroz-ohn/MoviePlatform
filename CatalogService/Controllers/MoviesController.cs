@@ -2,10 +2,10 @@
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using MoviePlatform.CQRS.Movie.Command;
-using MoviePlatform.CQRS.Movie.Query;
-using MoviePlatform.DTO.Request;
-using MoviePlatform.DTO.Response;
+using MoviePlatform.Application.CQRS.Movie.Command;
+using MoviePlatform.Application.CQRS.Movie.Query;
+using MoviePlatform.Application.DTO.Request;
+using MoviePlatform.Application.DTO.Response;
 
 namespace MoviePlatform.Controllers;
 
