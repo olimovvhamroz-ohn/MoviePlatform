@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MoviePlatform.Application.CQRS.Category.Command;
 using MoviePlatform.Application.CQRS.Category.Query;
@@ -8,6 +9,7 @@ using MoviePlatform.Application.DTO.Response;
 namespace MoviePlatform.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/categories")]
 public class CategoriesController(IMediator mediator) : ControllerBase
 {

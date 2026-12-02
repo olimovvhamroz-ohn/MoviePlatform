@@ -24,4 +24,13 @@ public class CartMapping
             UserId = cartEntity.UserId,
         };
     }
+    
+    public static List<CartResponse> ToResponse(List<CartEntity> cartEntities)
+    {
+        return cartEntities.Select(cartEntity => new CartResponse
+        {
+            MovieId = cartEntity.MovieId,
+            UserId = cartEntity.UserId,
+        }).ToList();
+    }
 }
