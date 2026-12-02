@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MoviePlatform.Application.CQRS.Actor.Command;
 using MoviePlatform.Application.CQRS.Actor.Query;
@@ -8,6 +9,7 @@ using MoviePlatform.Application.DTO.Response;
 namespace MoviePlatform.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/actors")]
 public class ActorsController(IMediator mediator) : ControllerBase
 {

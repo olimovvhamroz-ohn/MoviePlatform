@@ -10,6 +10,7 @@ using MoviePlatform.Application.DTO.Response;
 namespace MoviePlatform.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/movies")]
 public class MoviesController(IMediator mediator) : ControllerBase
 {
@@ -24,7 +25,6 @@ public class MoviesController(IMediator mediator) : ControllerBase
         return NoContent();
     }
     
-    [Authorize]
     [HttpGet]
     public async Task<ActionResult<List<MovieResponse>>> GetAll(
         int page = 1, int pageSize = 10,
@@ -38,7 +38,6 @@ public class MoviesController(IMediator mediator) : ControllerBase
         long id, MovieRequest request, CancellationToken cancellationToken)
         => Ok(await mediator.Send(new UpdateMovieCommand(id, request), cancellationToken));
     
-    [Authorize]
     [HttpGet("recommendations")]
     public async Task<IActionResult> GetRecommendations()
     {
