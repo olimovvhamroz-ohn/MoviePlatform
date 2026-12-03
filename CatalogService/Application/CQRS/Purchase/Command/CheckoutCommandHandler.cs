@@ -8,7 +8,7 @@ using MoviePlatform.Infrastructure.Data;
 namespace MoviePlatform.Application.CQRS.Purchase.Command;
 
 public record CheckoutCommand(long UserId) : IRequest<List<PurchaseResponse>>;
-public class CheckoutCommandHandler(ApplicationContext context,Logger<CheckoutCommandHandler>logger)
+public class CheckoutCommandHandler(ApplicationContext context,ILogger<CheckoutCommandHandler>logger)
     :IRequestHandler<CheckoutCommand,List<PurchaseResponse>>
 {
     public async Task<List<PurchaseResponse>> Handle(CheckoutCommand request, CancellationToken cancellationToken)

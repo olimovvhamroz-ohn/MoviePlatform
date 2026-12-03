@@ -66,4 +66,26 @@ public static class MovieMapping
 
         return response;
     }
+
+    public static List<MovieResponse> ToResponse(List<MovieEntity> entities)
+    {
+        return entities.Select(entity => new MovieResponse
+        {
+            Title = entity.Title,
+            Price = entity.Price,
+            Description = entity.Description,
+            DurationInMinutes = entity.DurationInMinutes,
+            ReleaseYear = entity.ReleaseYear,
+            PosterUrl = entity.PosterUrl,
+            AgeRating = entity.AgeRating,
+            AverageRating = (double)entity.AverageRating,
+            ReviewsCount = entity.ReviewsCount,
+            CategoryId = entity.CategoryId,
+            StudioId = entity.StudioId,
+
+            Category = CategoryMapping.ToResponse(entity.Category),
+            Studio = StudioMapping.ToResponse(entity.Studio),
+
+        }).ToList();
+    }
 }
