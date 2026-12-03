@@ -51,4 +51,21 @@ public class MoviesController(IMediator mediator) : ControllerBase
 
         return Ok(result);
     }
+    
+    [HttpGet("search")]
+    public async Task<IActionResult> SearchMoviesByName(
+        [FromQuery] string title,
+        CancellationToken cancellationToken)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        if (!long.TryParse(userId, out var id))
+            return Unauthorized("UserId not found in JWT token.");
+
+        var result = await mediator.Send(
+            new SearchMoviesByNameQuery(title, id),
+            cancellationToken);
+
+        return Ok(result);
+    }
 }
