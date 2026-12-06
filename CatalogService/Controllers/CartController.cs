@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MoviePlatform.Application.CQRS.Cart.Command;
 using MoviePlatform.Application.CQRS.Cart.Query;
+using MoviePlatform.Application.DTO.Request;
 
 namespace MoviePlatform.Controllers;
 
@@ -14,21 +15,22 @@ public class CartController(IMediator mediator) : ControllerBase
 {
     [HttpPost]
     public async Task<IActionResult> CreateCart
-    ([FromBody] CreateCartCommand request,
+    ([FromBody] CartRequest request,
         CancellationToken cancellationToken)
     {
         var userId =
             User.FindFirstValue(ClaimTypes.NameIdentifier);
-        
+
         if (!long.TryParse(userId, out var id))
             return Unauthorized("UserId not found in JWT token.");
-        
+
         var rsult = await mediator
-            .Send(new CreateCartCommand(request.CartRequest, id), cancellationToken);
+            .Send(new CreateCartCommand(request, id), cancellationToken);
         return Ok(rsult);
     }
 
-    [HttpDelete("deletetAll")]
+
+    [HttpDelete("deleteAll")]
     public async Task<IActionResult> DeleteAllCart(
         CancellationToken cancellationToken)
     {
@@ -42,15 +44,19 @@ public class CartController(IMediator mediator) : ControllerBase
 
     [HttpDelete("{movieId:long}")]
     public async Task<IActionResult> DeleteCart(
-        DeleteCartCommand request, CancellationToken cancellationToken)
+        long movieId,
+        CancellationToken cancellationToken)
     {
-        var userId =
-            User.FindFirstValue(ClaimTypes.NameIdentifier);
-        
+        var userId = User
+            .FindFirstValue(ClaimTypes.NameIdentifier);
+
         if (!long.TryParse(userId, out var id))
             return Unauthorized("UserId not found in JWT token.");
-        
-        var result = await mediator.Send(new DeleteCartCommand(request.Request, id), cancellationToken);
+
+        var result = await mediator.Send(
+            new DeleteCartCommand(movieId, id),
+            cancellationToken);
+
         return Ok(result);
     }
 
@@ -61,10 +67,10 @@ public class CartController(IMediator mediator) : ControllerBase
     {
         var userId =
             User.FindFirstValue(ClaimTypes.NameIdentifier);
-        
+
         if (!long.TryParse(userId, out var id))
             return Unauthorized("UserId not found in JWT token.");
-        
+
         var result = await mediator.Send(new GetMyCartQuery(id), cancellationToken);
         return Ok(result);
     }

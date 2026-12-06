@@ -11,7 +11,7 @@ public class DeleteCartCommandValidator : AbstractValidator<DeleteCartCommand>
             .GreaterThan(0)
             .WithMessage("Invalid UserId.");
 
-        RuleFor(x => x.Request.MovieId)
+        RuleFor(x => x.MovieId)
             .GreaterThan(0)
             .WithMessage("MovieId must be greater than 0.");
     }

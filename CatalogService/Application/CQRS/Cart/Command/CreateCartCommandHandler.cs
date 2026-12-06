@@ -24,16 +24,18 @@ public class CreateCartCommandHandler(ApplicationContext context,
         {
             throw new ResourceNotFoundException("This Movie not found");
         }
+        
         var cartExists = await context.Carts
              .AnyAsync(x => x.UserId ==
                             request.UserId && x
                                 .MovieId==request.CartRequest.MovieId,cancellationToken);
 
-         if (cartExists)
-             throw new Exception("Movie already exists in cart");
+          if (cartExists)
+             throw new ResourceIsAlreadyExistException("Movie already exists in cart");
          
         var cart = CartMapping.ToEntity(request.CartRequest,
             request.UserId);
+        
         context.Add(cart);
         await context.SaveChangesAsync(cancellationToken);
         loger.LogInformation("Your cart  Created");

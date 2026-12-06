@@ -11,6 +11,7 @@ public class EngagementDbContext(
     public DbSet<ReviewEntity> Reviews => Set<ReviewEntity>();
     public DbSet<FavoriteEntity> Favorites => Set<FavoriteEntity>();
 
+    public DbSet<WatchlistEntity> Watchlist => Set<WatchlistEntity>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
