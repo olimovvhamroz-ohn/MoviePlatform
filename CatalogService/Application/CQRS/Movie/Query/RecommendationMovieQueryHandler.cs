@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using MoviePlatform.Application.DTO.Response;
 using MoviePlatform.Domain.Entities.Enums;
+using MoviePlatform.Exceptions;
 using MoviePlatform.Infrastructure.Data;
 using UserService.Contracts.Contracts;
 namespace MoviePlatform.Application.CQRS.Movie.Query;
@@ -20,7 +21,7 @@ public class RecommendationMovieQueryHandler(
     {
         var user = await userService.GetUserByIdAsync(request.UserId);
         if (user is null)
-            throw new UnauthorizedAccessException("User not found.");
+            throw new ResourceNotFoundException("User not found.");
 
         var today = DateOnly.FromDateTime(DateTime.UtcNow);
         var age = today.Year - user.BirthDate.Year;

@@ -1,11 +1,10 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
-using MoviePlatform.Application.DTO.Request;
 using MoviePlatform.Infrastructure.Data;
 
 namespace MoviePlatform.Application.CQRS.Cart.Command;
 
-public record DeleteCartCommand(CartRequest Request, long UserId) : IRequest<bool>;
+public record DeleteCartCommand(long MovieId, long UserId) : IRequest<bool>;
 
 public class DeleteCartCommandHandler(ApplicationContext context) : IRequestHandler<DeleteCartCommand, bool>
 {
@@ -14,7 +13,7 @@ public class DeleteCartCommandHandler(ApplicationContext context) : IRequestHand
         CancellationToken cancellationToken)
     {
         var cartItem = await context.Carts
-            .FirstOrDefaultAsync(x => x.MovieId == request.Request.MovieId
+            .FirstOrDefaultAsync(x => x.MovieId == request.MovieId
                                       && x.UserId == request.UserId, cancellationToken);
 
         if (cartItem == null)
