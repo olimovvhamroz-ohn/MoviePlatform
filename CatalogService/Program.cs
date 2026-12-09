@@ -1,8 +1,10 @@
 using System.Text;
 using FluentValidation;
+using MassTransit;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using MoviePlatform.Consumers;
 using MoviePlatform.Infrastructure.Data;
 using MoviePlatform.Infrastructure.Data.Interceptors;
 using MoviePlatform.Middleware;
@@ -20,6 +22,23 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddDbContext<ApplicationContext>(options =>
     options.UseNpgsql(connectionString)
         .AddInterceptors(new AuditInterceptor()));
+
+
+builder.Services.AddMassTransit(x =>
+{
+    x.AddConsumer<MovieRatingChangedConsumer>();
+
+    x.UsingRabbitMq((context, cfg) =>
+    {
+        cfg.Host(builder.Configuration["RabbitMq:Host"], "/", h =>
+        {
+            h.Username(builder.Configuration["RabbitMq:Username"]!);
+            h.Password(builder.Configuration["RabbitMq:Password"]!);
+        });
+
+        cfg.ConfigureEndpoints(context);
+    });
+});
 
 // Controllers
 builder.Services.AddControllers();

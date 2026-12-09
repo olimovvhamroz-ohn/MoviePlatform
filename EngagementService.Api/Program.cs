@@ -1,5 +1,6 @@
 using System.Text;
 using Catalog.Contracts.Services;
+using EngagementService.Api.Application.Services;
 using EngagementService.Api.Middleware;
 using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -7,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
 using EngagementService.Api.Infrastructure.Data;
+using MassTransit;
 using UserService.Contracts.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -22,6 +24,22 @@ builder.Services.AddControllers();
 builder.Services.AddDbContext<EngagementDbContext>(options =>
     options.UseNpgsql(
         builder.Configuration.GetConnectionString("DefaultConnection")));
+//RabbitMQ
+builder.Services.AddMassTransit(x =>
+{
+    x.UsingRabbitMq((context, cfg) =>
+    {
+        cfg.Host(builder.Configuration["RabbitMq:Host"], "/", h =>
+        {
+            h.Username(builder.Configuration["RabbitMq:Username"]!);
+            h.Password(builder.Configuration["RabbitMq:Password"]!);
+        });
+
+        cfg.ConfigureEndpoints(context);
+    });
+});
+
+builder.Services.AddScoped<MovieRatingPublisher>();
 
 // CatalogService Client
 builder.Services.AddUserServiceClient(

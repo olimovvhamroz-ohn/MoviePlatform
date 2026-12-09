@@ -10,7 +10,7 @@ namespace EngagementService.Api.Controllers;
 
 
 [ApiController]
-[Route("api/favorites")]
+[Route("api/watchlist")]
 [Authorize]
 public class WatchlistController(IMediator mediator) : ControllerBase
 {

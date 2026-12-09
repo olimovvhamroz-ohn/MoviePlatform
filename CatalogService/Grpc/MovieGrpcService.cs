@@ -1,6 +1,6 @@
 ﻿
-using Engagement.Contracts.Contracts;
-using Engagement.Contracts.DTOs;
+using Catalog.Contracts.Contracts;
+using Catalog.Contracts.DTOs;
 using MagicOnion;
 using MagicOnion.Server;
 using Microsoft.EntityFrameworkCore;
