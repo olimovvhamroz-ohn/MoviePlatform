@@ -7,27 +7,41 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Catalog.Contracts" Version="1.0.5" />
-        <PackageReference Include="UserService.Contracts" Version="1.0.2" />
-        <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0"/>
-        <PackageReference Include="Grpc.Net.Client" Version="2.85.0"/>
-        <PackageReference Include="MagicOnion.Client" Version="7.12.0"/>
-        <PackageReference Include="MediatR" Version="15.0.0"/>
-        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.0"/>
-        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.0"/>
-        <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.0"/>
-        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.0">
+        <PackageReference Include="Catalog.Contracts" Version="1.0.6" />
+        <PackageReference Include="MassTransit" Version="8.5.12" />
+        <PackageReference Include="MassTransit.EntityFrameworkCore" Version="8.5.12" />
+        <PackageReference Include="MassTransit.RabbitMQ" Version="8.5.12" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.0" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.15">
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+          <PrivateAssets>all</PrivateAssets>
+        </PackageReference>
+        <PackageReference Include="Moq" Version="4.21.0" />
+        <PackageReference Include="UserService.Contracts" Version="1.0.3" />
+        <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
+        <PackageReference Include="Grpc.Net.Client" Version="2.85.0" />
+        <PackageReference Include="MagicOnion.Client" Version="7.12.0" />
+        <PackageReference Include="MediatR" Version="15.0.0" />
+        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.0" />
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.0" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.15" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
             <PrivateAssets>all</PrivateAssets>
         </PackageReference>
-        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0"/>
-        <PackageReference Include="Scalar.AspNetCore" Version="3.2.0"/>
-        <PackageReference Include="System.Security.Cryptography.Pkcs" Version="9.0.23"/>
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0" />
+        <PackageReference Include="Scalar.AspNetCore" Version="3.2.0" />
+        <PackageReference Include="System.Security.Cryptography.Pkcs" Version="9.0.23" />
+        <PackageReference Include="xunit" Version="2.9.3" />
     </ItemGroup>
 
     <ItemGroup>
-        <_ContentIncludedByDefault Remove="EngagementService.Application\obj\EngagementService.Application.csproj.nuget.dgspec.json"/>
-        <_ContentIncludedByDefault Remove="EngagementService.Application\obj\project.assets.json"/>
+        <_ContentIncludedByDefault Remove="EngagementService.Application\obj\EngagementService.Application.csproj.nuget.dgspec.json" />
+        <_ContentIncludedByDefault Remove="EngagementService.Application\obj\project.assets.json" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Messages\" />
     </ItemGroup>
 
 </Project>

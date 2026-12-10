@@ -1,4 +1,5 @@
-﻿using EngagementService.Api.Exception;
+﻿using EngagementService.Api.Application.Services;
+using EngagementService.Api.Exception;
 using EngagementService.Api.Infrastructure.Data;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -11,7 +12,8 @@ public record DeleteReviewCommand(
 ) : IRequest<bool>;
 
 public class DeleteReviewCommandHandler(
-    EngagementDbContext context)
+    EngagementDbContext context,
+    MovieRatingPublisher  ratingPublishe)
     : IRequestHandler<DeleteReviewCommand, bool>
 {
     public async Task<bool> Handle(
@@ -30,6 +32,7 @@ public class DeleteReviewCommandHandler(
 
         context.Reviews.Remove(review);
         await context.SaveChangesAsync(cancellationToken);
+        await ratingPublishe.PublishAsync(review.MovieId, cancellationToken);
         return true;
     }
 }

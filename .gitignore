@@ -8,4 +8,5 @@ appsettings.Development.json
 .env
 *.log
 
-.env
+
+

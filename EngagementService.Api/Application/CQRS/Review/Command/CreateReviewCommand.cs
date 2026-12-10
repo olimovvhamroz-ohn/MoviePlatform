@@ -1,6 +1,7 @@
 ﻿using Catalog.Contracts.Contracts;
 using EngagementService.Api.Application.DTO.Request;
 using EngagementService.Api.Application.DTO.Response;
+using EngagementService.Api.Application.Services;
 using EngagementService.Api.Exception;
 using EngagementService.Api.Infrastructure.Data;
 using EngagementService.Api.Mapping;
@@ -15,7 +16,8 @@ public record CreateReviewCommand(ReviewRequest Review, long UserId)
 public class CreateReviewCommandHandler(
     EngagementDbContext context,
     ILogger<CreateReviewCommandHandler> logger,
-    IMovieService service)
+    IMovieService service,
+    MovieRatingPublisher  ratingPublisher)
     : IRequestHandler<CreateReviewCommand, ReviewResponse>
 {
     public async Task<ReviewResponse> Handle(
@@ -27,6 +29,7 @@ public class CreateReviewCommandHandler(
 
         if (movie is null)
             throw new ResourceNotFoundException("Movie not found.");
+        
         var isDuplicate = await context.Reviews.AnyAsync(
             x => x.UserId == request.UserId &&
                  x.MovieId == request.Review.MovieId,
@@ -43,6 +46,8 @@ public class CreateReviewCommandHandler(
         context.Reviews.Add(review);
         await context.SaveChangesAsync(cancellationToken);
 
+        await ratingPublisher.PublishAsync(review.MovieId, cancellationToken);
+        
         logger.LogInformation(
             "Review {Id} created for movie {MovieId}",
             review.Id,
