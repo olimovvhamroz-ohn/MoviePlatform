@@ -32,8 +32,4 @@
     <ProjectReference Include="..\UserService.Contracts\UserService.Contracts.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Application\CQRS\Purchase\" />
-  </ItemGroup>
-
 </Project>

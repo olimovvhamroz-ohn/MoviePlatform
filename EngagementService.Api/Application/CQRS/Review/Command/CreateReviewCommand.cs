@@ -39,8 +39,6 @@ public class CreateReviewCommandHandler(
             throw new ResourceIsAlreadyExistException(
                 "You have already reviewed this movie");
 
-        request.Review.UserId = request.UserId;
-
         var review = ReviewMapping.ToEntity(request.Review);
 
         context.Reviews.Add(review);

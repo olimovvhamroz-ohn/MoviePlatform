@@ -1,7 +1,7 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
-using UserService.Api.Application.DTO.Response;
 using UserService.Api.Application.Services.Mapping;
+using UserService.Api.Domain.DTO.Response;
 using UserService.Api.Exceptions;
 using UserService.Api.Infrastructure.Data;
 

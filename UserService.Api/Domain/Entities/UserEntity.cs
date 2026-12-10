@@ -1,4 +1,6 @@
-﻿namespace UserService.Api.Domain.Entities;
+﻿using UserService.Api.Domain.Entities.Enum;
+
+namespace UserService.Api.Domain.Entities;
 
 public class UserEntity : BaseEntity
 {
@@ -6,6 +8,6 @@ public class UserEntity : BaseEntity
     public required string Email { get; set; }
     public string Password { get; set; } = null!;
     public required DateOnly BirthDate { get; set; }
-    public Role Role { get; set; } = Role.User;
+    public Role Role { get; set; } = Role.Admin;
     public bool IsBlocked { get; set; }
 }

@@ -67,14 +67,9 @@ public class FavoriteController(IMediator mediator) : ControllerBase
     public async Task<IActionResult> DeleteFavorite(long movieId)
     {
         var userId = GetUserId();
-
-        var request = new FavoriteRequest
-        {
-            MovieId = movieId
-        };
-
+        
         await mediator.Send(
-            new DeleteFavoriteMovieCommand(request, userId));
+            new DeleteFavoriteMovieCommand( movieId, userId));
 
         return NoContent();
     }

@@ -1,5 +1,5 @@
 ﻿using FluentValidation;
-using UserService.Api.Application.DTO.Request;
+using UserService.Api.Domain.DTO.Request;
 
 namespace UserService.Api.Application.Validators.UserValidation;
 

@@ -30,20 +30,18 @@ public class ReviewsController(IMediator mediator) : ControllerBase
         [FromBody] ReviewRequest request,
         CancellationToken cancellationToken)
     {
-        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
-        if (!long.TryParse(userId, out var id))
-            return Unauthorized();
-
+        var userId = GetUserId();
+        
         var result = await mediator.Send(
-            new CreateReviewCommand(request, id),
+            new CreateReviewCommand(request, userId),
             cancellationToken);
 
         return Ok(result);
     }
+    [Authorize]
 
     [HttpGet("movie/{movieId:long}")]
-    public async Task<ActionResult<List<ReviewResponse>>> GetByMovie(
+    public async Task<ActionResult<List<ReviewResponse>>> GetReviewsByMovie(
         long movieId,
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 10,
@@ -57,7 +55,7 @@ public class ReviewsController(IMediator mediator) : ControllerBase
     }
 
     [Authorize]
-    [HttpGet("my")]
+    [HttpGet("my/reviews")]
     public async Task<ActionResult<List<ReviewResponse>>> GetMyReviews(
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 10,
@@ -74,7 +72,7 @@ public class ReviewsController(IMediator mediator) : ControllerBase
 
     [Authorize]
     [HttpPut]
-    public async Task<ActionResult<ReviewResponse>> Update(
+    public async Task<ActionResult<ReviewResponse>> UpdateMyReview(
         [FromBody] UpdateReviewRequest request,
         CancellationToken cancellationToken)
     {
@@ -89,7 +87,7 @@ public class ReviewsController(IMediator mediator) : ControllerBase
 
     [Authorize]
     [HttpDelete("{movieId:long}")]
-    public async Task<IActionResult> Delete(
+    public async Task<IActionResult> DeleteMyReview(
         long movieId,
         CancellationToken cancellationToken)
     {

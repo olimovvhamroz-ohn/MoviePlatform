@@ -13,26 +13,37 @@ namespace MoviePlatform.Controllers;
 [Route("api/categories")]
 public class CategoriesController(IMediator mediator) : ControllerBase
 {
+    [Authorize(Roles = "Admin")]
     [HttpPost]
-    public async Task<ActionResult<CategoryResponse>> Create(CategoryRequest request)
+    public async Task<ActionResult<CategoryResponse>> Create(
+        CategoryRequest request)
     {
         var createCategory = await mediator.Send(new CreateCategoryCommand(request));
+
         return Ok(createCategory);
     }
 
-    [HttpDelete("{id:long}")]
-    public async Task<IActionResult> Delete(long id, CancellationToken cancellationToken)
-    {
-        await mediator.Send(new DeleteCategoryCommand(id), cancellationToken);
-        return NoContent();
-    }
-
     [HttpGet("{id:long}")]
-    public async Task<ActionResult<CategoryResponse>> GetById(long id, CancellationToken cancellationToken)
-        => Ok(await mediator.Send(new GetCategoryByIdQuery(id), cancellationToken));
+    public async Task<ActionResult<CategoryResponse>> GetById(
+        long id, CancellationToken cancellationToken)
+    {
+        return Ok(await mediator.Send(new GetCategoryByIdQuery(id), cancellationToken));
+    }
 
     [HttpGet]
     public async Task<ActionResult<List<CategoryResponse>>> GetAll(
         int page = 1, int pageSize = 10, CancellationToken cancellationToken = default)
-        => Ok(await mediator.Send(new GetAllCategoriesQuery(page, pageSize), cancellationToken));
+    {
+        return Ok(await mediator.Send(new GetAllCategoriesQuery(page, pageSize), cancellationToken));
+    }
+
+    [Authorize(Roles = "Admin")]
+    [HttpDelete("{id:long}")]
+    public async Task<IActionResult> Delete(
+        long id, CancellationToken cancellationToken)
+    {
+        await mediator.Send(new DeleteCategoryCommand(id), cancellationToken);
+
+        return NoContent();
+    }
 }

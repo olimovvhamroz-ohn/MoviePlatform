@@ -2,9 +2,11 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using UserService.Api.Application.CQRS.AuthService;
-using UserService.Api.Application.DTO.Request;
-using UserService.Api.Application.DTO.Response;
+using UserService.Api.Application.CQRS.AuthService.JwtService;
+using UserService.Api.Domain.DTO.Request;
+using UserService.Api.Domain.DTO.Response;
 using UserService.Api.Domain.Entities;
+using UserService.Api.Domain.Entities.Enum;
 using UserService.Api.Exceptions;
 using UserService.Api.Infrastructure.Data;
 
@@ -38,7 +40,7 @@ public class CreateUserCommandHandler(
             Name = request.Name,
             Email = email,
             Password = string.Empty,
-            Role = Role.User,
+            Role = Role.Admin,
             BirthDate = request.BirthDate,
             IsBlocked = false,
             CreatedAt = DateTime.UtcNow,

@@ -6,7 +6,7 @@
         <Nullable>enable</Nullable>
 
         <PackageId>UserService.Contracts</PackageId>
-        <Version>1.0.2</Version>
+        <Version>1.0.3</Version>
 
         <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
         <PackageOutputPath>..\LocalNuget</PackageOutputPath>
@@ -15,7 +15,6 @@
     <ItemGroup>
         <PackageReference Include="MagicOnion.Client" Version="7.11.0"/>
         <PackageReference Include="MessagePack" Version="3.1.12"/>
-        <PackageReference Include="User.Contracts" Version="1.0.0"/>
         <PackageReference Include="MagicOnion.Abstractions" Version="7.11.0"/>
         <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0"/>
 
