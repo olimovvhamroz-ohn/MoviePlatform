@@ -10,7 +10,6 @@ public static class ReviewMapping
     {
         return new ReviewEntity
         {
-            UserId = request.UserId,
             MovieId = request.MovieId,
             Rating = request.Rating,
             Comment = request.Comment

@@ -5,14 +5,13 @@ using System.Text;
 using Microsoft.IdentityModel.Tokens;
 using UserService.Api.Domain.Entities;
 
-namespace UserService.Api.Application.CQRS.AuthService;
+namespace UserService.Api.Application.CQRS.AuthService.JwtService;
 
 public interface IJwtService
 {
     string GenerateToken(UserEntity user);
     string GenerateRefreshToken();
-   string HashRefreshToken(string refreshToken);
-
+    string HashRefreshToken(string refreshToken);
 }
 
 public class JwtService(IConfiguration configuration) : IJwtService
@@ -24,6 +23,7 @@ public class JwtService(IConfiguration configuration) : IJwtService
         rgn.GetBytes(randomBytes);
         return Convert.ToBase64String(randomBytes);
     }
+
     public string HashRefreshToken(string refreshToken)
     {
         var bytes = SHA256.HashData(

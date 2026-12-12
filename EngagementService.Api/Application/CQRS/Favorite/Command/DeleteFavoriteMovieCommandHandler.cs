@@ -1,12 +1,11 @@
-﻿using EngagementService.Api.Application.DTO.Request;
-using EngagementService.Api.Exception;
+﻿using EngagementService.Api.Exception;
 using EngagementService.Api.Infrastructure.Data;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace EngagementService.Api.Application.CQRS.Favorite.Command;
 
-public record DeleteFavoriteMovieCommand(FavoriteRequest FavoriteRequest, long UserId) : IRequest<bool>;
+public record DeleteFavoriteMovieCommand(long MovieId , long UserId) : IRequest<bool>;
 
 public class DeleteFavoriteMovieCommandHandler(
     EngagementDbContext context) : IRequestHandler<DeleteFavoriteMovieCommand, bool>
@@ -15,7 +14,7 @@ public class DeleteFavoriteMovieCommandHandler(
     {
         var favorite = await context.Favorites.FirstOrDefaultAsync(
             x => x.UserId == request.UserId
-                 && x.MovieId == request.FavoriteRequest.MovieId,
+                 && x.MovieId == request.MovieId,
             cancellationToken);
 
         if (favorite == null)

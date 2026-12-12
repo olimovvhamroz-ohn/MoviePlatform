@@ -8,7 +8,7 @@ public class DeleteFavoriteMovieCommandValidator
 {
     public DeleteFavoriteMovieCommandValidator()
     {
-        RuleFor(x => x.FavoriteRequest.MovieId)
+        RuleFor(x => x.MovieId)
             .GreaterThan(0)
             .WithMessage("MovieId must be greater than 0");
 

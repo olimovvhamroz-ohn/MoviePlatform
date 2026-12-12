@@ -9,31 +9,37 @@ namespace MoviePlatform.Controllers;
 
 [ApiController]
 [Authorize]
-
 [Route("api/purchase")]
 public class PurchaseController(IMediator mediator) : ControllerBase
 {
+    private long GetUserId()
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        if (!long.TryParse(userId, out var id))
+            throw new UnauthorizedAccessException("Invalid user ID");
+
+        return id;
+    }
+
     [HttpPost("checkout")]
     public async Task<IActionResult>
         Checkout(CancellationToken cancellationToken)
     {
-        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        if (!long.TryParse(userId, out var id))
-            return Unauthorized("UserId not found in JWT token.");
-        var rsult = await mediator.Send(new CheckoutCommand(id), cancellationToken);
-        return Ok(rsult);
+        var userId = GetUserId();
+        var result = await mediator.Send(
+            new CheckoutCommand(userId), cancellationToken);
+
+        return Ok(result);
     }
+
     [HttpGet("my-purchase")]
     public async Task<IActionResult> GetMyPurchase(
         CancellationToken cancellationToken)
     {
-        var userId =
-            User.FindFirstValue(ClaimTypes.NameIdentifier);
-        
-        if (!long.TryParse(userId, out var id))
-            return Unauthorized("UserId not found in JWT token.");
-        
-        var result = await mediator.Send(new GetMyPurchasesQuery(id), cancellationToken);
+        var userId = GetUserId();
+
+        var result = await mediator.Send(new GetMyPurchasesQuery(userId), cancellationToken);
         return Ok(result);
     }
 }

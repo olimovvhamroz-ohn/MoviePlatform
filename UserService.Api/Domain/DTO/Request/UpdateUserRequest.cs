@@ -1,4 +1,4 @@
-﻿namespace UserService.Api.Application.DTO.Request;
+﻿namespace UserService.Api.Domain.DTO.Request;
 
 public class UpdateUserRequest
 {

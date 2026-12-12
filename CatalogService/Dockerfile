@@ -1,13 +1,17 @@
 ﻿FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
-COPY MoviePlatform.csproj .
-RUN dotnet restore
-COPY . .
-RUN dotnet publish -c Release -o /app
+
+COPY LocalNuget/ /localnuget/
+
+COPY CatalogService/CatalogService.csproj CatalogService/
+RUN dotnet restore CatalogService/CatalogService.csproj \
+    --source /localnuget \
+    --source https://api.nuget.org/v3/index.json
+
+COPY CatalogService/ CatalogService/
+RUN dotnet publish CatalogService/CatalogService.csproj -c Release -o /app/publish --no-restore
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /app
-COPY --from=build /app .
-ENV ASPNETCORE_URLS=http://+:8080
-EXPOSE 8080
-ENTRYPOINT ["dotnet", "MoviePlatform.dll"]
+COPY --from=build /app/publish .
+ENTRYPOINT ["dotnet", "CatalogService.dll"]

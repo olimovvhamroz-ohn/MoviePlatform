@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
 using UserService.Api.Application.CQRS.AuthService;
+using UserService.Api.Application.CQRS.AuthService.JwtService;
 using UserService.Api.Domain.Entities;
 using UserService.Api.Infrastructure.Data;
 using UserService.Api.Middleware;

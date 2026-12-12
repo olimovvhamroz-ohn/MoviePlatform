@@ -16,7 +16,7 @@ public class GetAllCategoriesQueryHandler(
     {
         var categories = await context.Categories
             .AsNoTracking()
-            .OrderBy(x => x.Title)
+            .OrderBy(x => x.Id)
             .Skip((request.Page - 1) * request.PageSize)
             .Take(request.PageSize)
             .ToListAsync(cancellationToken);

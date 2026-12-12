@@ -1,4 +1,4 @@
-﻿namespace UserService.Api.Application.DTO.Response;
+﻿namespace UserService.Api.Domain.DTO.Response;
 
 public class LoginResponse
 {

@@ -7,7 +7,6 @@ public class CreateReviewCommandValidator : AbstractValidator<CreateReviewComman
 {
     public CreateReviewCommandValidator()
     {
-        RuleFor(x => x.Review.UserId).GreaterThan(0);
         RuleFor(x => x.Review.MovieId).GreaterThan(0);
         RuleFor(x => x.Review.Rating)
             .InclusiveBetween(1, 10)
