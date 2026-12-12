@@ -17,7 +17,8 @@ public class CreateMovieCommandHandler(
     public async Task<MovieResponse> Handle(CreateMovieCommand request, CancellationToken cancellationToken)
     {
 
-        var isDuplicate = await context.Movies.AnyAsync(x => x.Title == request.MovieRequest.Title
+        var isDuplicate = await context.Movies.AnyAsync(
+            x => x.Title == request.MovieRequest.Title
                                                              && x.ReleaseYear == request.MovieRequest.ReleaseYear,
             cancellationToken);
 
