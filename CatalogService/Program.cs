@@ -15,6 +15,15 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddUserServiceClient(
     builder.Configuration["GrpcSettings:UserServiceUrl"]!);
+//RedisCahce
+builder.Services.AddStackExchangeRedisCache(options =>
+{
+    options.Configuration = 
+        $"{builder.Configuration["Redis:Host"]}:{builder.Configuration["Redis:Port"]}";
+
+    options.InstanceName =
+        builder.Configuration["Redis:InstanceName"];
+});
 
 // Database
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");

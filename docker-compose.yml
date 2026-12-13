@@ -30,6 +30,15 @@ services:
       - "5672:5672"
       - "15672:15672"
 
+  redis:
+    image: redis:7-alpine
+    container_name: movie-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes
+
   catalog-api:
     build:
       context: .
@@ -37,12 +46,17 @@ services:
     depends_on:
       - catalog-db
       - rabbitmq
+      - redis
     environment:
       ConnectionStrings__DefaultConnection: Host=catalog-db;Port=5432;Username=postgres;Password=${POSTGRES_PASSWORD};Database=movie_bd
       ASPNETCORE_ENVIRONMENT: Development
       RabbitMq__Host: rabbitmq
       RabbitMq__Username: ${RABBITMQ_USER}
       RabbitMq__Password: ${RABBITMQ_PASSWORD}
+      Redis__Host: redis
+      Redis__Port: 6379
+      Redis__InstanceName: "CatalogService:"
+
     ports:
       - "5000:8080"
 
@@ -68,3 +82,4 @@ services:
 volumes:
   catalog-data:
   engagement-data:
+  redis-data:
