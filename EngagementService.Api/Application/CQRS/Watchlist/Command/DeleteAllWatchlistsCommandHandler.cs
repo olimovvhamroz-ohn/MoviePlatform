@@ -13,7 +13,7 @@ public class DeleteAllWatchlistsCommandHandler(EngagementDbContext context)
         var watchlist =
             await context.Watchlist.Where(x => x.UserId == request.UserId).ToListAsync(cancellationToken);
 
-        if (watchlist.Count == 00)
+        if (watchlist.Count == 0)
             return false;
         context.Watchlist.RemoveRange(watchlist);
         await context.SaveChangesAsync(cancellationToken);

@@ -12,7 +12,7 @@ public class EngagementDbContext(
     public DbSet<FavoriteEntity> Favorites => Set<FavoriteEntity>();
 
     public DbSet<WatchlistEntity> Watchlist => Set<WatchlistEntity>();
-
+    public DbSet<WatchProgresEntity> WatchProgresses  => Set<WatchProgresEntity>();
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
