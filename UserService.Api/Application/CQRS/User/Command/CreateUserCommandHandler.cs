@@ -1,7 +1,6 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using UserService.Api.Application.CQRS.AuthService;
 using UserService.Api.Application.CQRS.AuthService.JwtService;
 using UserService.Api.Domain.DTO.Request;
 using UserService.Api.Domain.DTO.Response;

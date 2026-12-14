@@ -4,7 +4,7 @@ using EngagementService.Api.Domain.Entities;
 
 namespace EngagementService.Api.Mapping;
 
-public class FavoriteMapping
+public static class FavoriteMapping
 {
     public static FavoriteEntity ToEntity(
         FavoriteRequest request,

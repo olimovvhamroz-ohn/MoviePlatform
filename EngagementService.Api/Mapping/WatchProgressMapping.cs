@@ -1,5 +1,4 @@
-﻿using EngagementService.Api.Application.CQRS.WatchProgress.Command;
-using EngagementService.Api.Application.DTO.Request;
+﻿using EngagementService.Api.Application.DTO.Request;
 using EngagementService.Api.Application.DTO.Response;
 using EngagementService.Api.Domain.Entities;
 
