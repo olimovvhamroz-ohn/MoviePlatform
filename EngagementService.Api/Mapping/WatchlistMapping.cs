@@ -4,7 +4,7 @@ using EngagementService.Api.Domain.Entities;
 
 namespace EngagementService.Api.Mapping;
 
-public class WatchlistMapping
+public static class WatchlistMapping
 {
     public static WatchlistEntity ToEntity(
         WatchlistRequest request, long userId)
