@@ -39,7 +39,7 @@ public class MoviesController(IMediator mediator) : ControllerBase
         await mediator.Send(new DeleteMovieCommand(id), cancellationToken);
         return NoContent();
     }
-    
+
     [Authorize(Roles = "Admin")]
     [HttpPut("{id:long}")]
     public async Task<ActionResult<MovieResponse>> Update(
@@ -47,8 +47,8 @@ public class MoviesController(IMediator mediator) : ControllerBase
     {
         return Ok(await mediator.Send(new UpdateMovieCommand(id, request), cancellationToken));
     }
-    
-    
+
+
     [HttpGet]
     public async Task<ActionResult<List<MovieResponse>>> GetAll(
         int page, int pageSize,
@@ -79,6 +79,21 @@ public class MoviesController(IMediator mediator) : ControllerBase
 
         var result = await mediator.Send(
             new SearchMoviesByNameQuery(title, userId),
+            cancellationToken);
+
+        return Ok(result);
+    }
+
+    [HttpGet("topMovies")]
+    public async Task<IActionResult> GetTopMovies(
+        int page = 1,
+        int pageSize = 10,
+        CancellationToken cancellationToken = default)
+    {
+        var userId = GetUserId();
+
+        var result = await mediator.Send(
+            new GetTopMoviesQuery(userId, page, pageSize),
             cancellationToken);
 
         return Ok(result);
