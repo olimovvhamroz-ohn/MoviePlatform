@@ -1,4 +1,6 @@
-﻿using MediatR;
+﻿using Catalog.Contracts.Messages;
+using MassTransit;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
 using MoviePlatform.Application.DTO.Request;
 using MoviePlatform.Application.DTO.Response;
@@ -11,15 +13,15 @@ namespace MoviePlatform.Application.CQRS.Movie.Command;
 public record CreateMovieCommand(MovieRequest MovieRequest) : IRequest<MovieResponse>;
 
 public class CreateMovieCommandHandler(
-    ApplicationContext context)
+    ApplicationContext context,
+    IPublishEndpoint publishEndpoint)
     : IRequestHandler<CreateMovieCommand, MovieResponse>
 {
     public async Task<MovieResponse> Handle(CreateMovieCommand request, CancellationToken cancellationToken)
     {
-
         var isDuplicate = await context.Movies.AnyAsync(
             x => x.Title == request.MovieRequest.Title
-                                                             && x.ReleaseYear == request.MovieRequest.ReleaseYear,
+                 && x.ReleaseYear == request.MovieRequest.ReleaseYear,
             cancellationToken);
 
         if (isDuplicate)
@@ -52,6 +54,11 @@ public class CreateMovieCommandHandler(
 
         context.Add(movie);
         await context.SaveChangesAsync(cancellationToken);
+
+        await publishEndpoint.Publish(new MovieCreatedEvent(
+            movie.Id,
+            movie.Title,
+            movie.CategoryId));
         return MovieMapping.ToResponse(movie);
     }
 }

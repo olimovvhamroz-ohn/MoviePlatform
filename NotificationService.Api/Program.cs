@@ -31,6 +31,7 @@ builder.Services.AddMassTransit(x =>
         });
     });
 });
+
 builder.Services.AddUserServiceClient(
     builder.Configuration["GrpcSettings:UserServiceUrl"]!);
 
