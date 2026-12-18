@@ -8,7 +8,8 @@ public class UserDbContext(DbContextOptions<UserDbContext> options) : DbContext(
 {
     public DbSet<UserEntity> Users { get; set; }
     public DbSet<RefreshTokenEntity> RefreshToken { get; set; }
-    public DbSet<UserFavoriteCategoriesEntity>  UserFavoriteCategories{ get; set; }
+    public DbSet<UserFavoriteCategoriesEntity> UserFavoriteCategories { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
