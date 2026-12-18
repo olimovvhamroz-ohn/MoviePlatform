@@ -41,4 +41,23 @@ public class UserGrpcService(UserDbContext context) : ServiceBase<IUserGrpcServi
         };
         return userDto;
     }
+    
+    public async UnaryResult<List<UserFavoriteCategoryUserDto>>
+        GetUsersByFavoriteCategoryAsync(long categoryId)
+    {
+        var users = await context.UserFavoriteCategories
+            .AsNoTracking()
+            .Where(x => x.CategoryId == categoryId)
+            .SelectMany(
+                favorite => context.Users
+                    .Where(user => user.Id == favorite.UserId)
+                    .Select(user => new UserFavoriteCategoryUserDto
+                    {
+                        UserId = user.Id,
+                        Email = user.Email
+                    }))
+            .ToListAsync();
+
+        return users;
+    }
 }

@@ -37,8 +37,12 @@
         <PackageReference Include="Scalar.AspNetCore" Version="2.19.0" />
 
         <PackageReference Include="UserService.Contracts" Version="1.0.3" />
-        <PackageReference Include="Catalog.Contracts" Version="1.0.6" />  
+        <PackageReference Include="Catalog.Contracts" Version="1.0.7" />  
     
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\Catalog.Contracts\Catalog.Contracts.csproj" />
     </ItemGroup>
 
         </Project>
