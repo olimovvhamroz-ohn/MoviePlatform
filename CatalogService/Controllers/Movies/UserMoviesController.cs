@@ -2,17 +2,15 @@
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using MoviePlatform.Application.CQRS.Movie.Command;
 using MoviePlatform.Application.CQRS.Movie.Query;
-using MoviePlatform.Application.DTO.Request;
 using MoviePlatform.Application.DTO.Response;
 
-namespace MoviePlatform.Controllers;
+namespace MoviePlatform.Controllers.Movies;
 
 [ApiController]
 [Authorize]
 [Route("api/movies")]
-public class MoviesController(IMediator mediator) : ControllerBase
+public class UserMoviesController(IMediator mediator) : ControllerBase
 {
     private long GetUserId()
     {
@@ -22,30 +20,6 @@ public class MoviesController(IMediator mediator) : ControllerBase
             throw new UnauthorizedAccessException("Invalid user ID");
 
         return id;
-    }
-
-    [Authorize(Roles = "Admin")]
-    [HttpPost]
-    public async Task<ActionResult<MovieResponse>> Create(MovieRequest request)
-    {
-        return Ok(await mediator.Send(new CreateMovieCommand(request)));
-    }
-
-    [Authorize(Roles = "Admin")]
-    [HttpDelete("{id:long}")]
-    public async Task<IActionResult> Delete(
-        long id, CancellationToken cancellationToken)
-    {
-        await mediator.Send(new DeleteMovieCommand(id), cancellationToken);
-        return NoContent();
-    }
-
-    [Authorize(Roles = "Admin")]
-    [HttpPut("{id:long}")]
-    public async Task<ActionResult<MovieResponse>> Update(
-        long id, MovieRequest request, CancellationToken cancellationToken)
-    {
-        return Ok(await mediator.Send(new UpdateMovieCommand(id, request), cancellationToken));
     }
 
 
