@@ -6,14 +6,13 @@ using MoviePlatform.Application.CQRS.Studio.Query;
 using MoviePlatform.Application.DTO.Request;
 using MoviePlatform.Application.DTO.Response;
 
-namespace MoviePlatform.Controllers;
-
+namespace MoviePlatform.Controllers.Studio;
 [ApiController]
-[Authorize]
-[Route("api/studios")]
-public class StudiosController(IMediator mediator) : ControllerBase
+[Authorize(Roles = "Admin")]
+[Route("api/admin/studio")]
+
+public class AdminStudioController(IMediator mediator) : ControllerBase
 {
-    [Authorize(Roles = "Admin")]
     [HttpPost]
     public async Task<ActionResult<StudioResponse>> Create(
         StudioRequest request, CancellationToken cancellationToken)
@@ -21,15 +20,6 @@ public class StudiosController(IMediator mediator) : ControllerBase
         return Ok(await mediator.Send(new CreateStudioCommand(request), cancellationToken));
     }
     
-    [Authorize(Roles = "Admin")]
-    [HttpDelete("{id:long}")]
-    public async Task<IActionResult> Delete(long id, CancellationToken cancellationToken)
-    {
-        await mediator.Send(new DeleteStudioCommand(id), cancellationToken);
-
-        return NoContent();
-    }
-
     [HttpGet("{id:long}")]
     public async Task<ActionResult<StudioResponse>> GetById(long id, CancellationToken cancellationToken)
     {
@@ -42,4 +32,13 @@ public class StudiosController(IMediator mediator) : ControllerBase
     {
         return Ok(await mediator.Send(new GetAllStudiosQuery(page, pageSize), cancellationToken));
     }
+    
+    [HttpDelete("{id:long}")]
+    public async Task<IActionResult> Delete(long id, CancellationToken cancellationToken)
+    {
+        await mediator.Send(new DeleteStudioCommand(id), cancellationToken);
+
+        return NoContent();
+    }
+
 }

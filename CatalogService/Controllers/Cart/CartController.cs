@@ -6,7 +6,7 @@ using MoviePlatform.Application.CQRS.Cart.Command;
 using MoviePlatform.Application.CQRS.Cart.Query;
 using MoviePlatform.Application.DTO.Request;
 
-namespace MoviePlatform.Controllers;
+namespace MoviePlatform.Controllers.Cart;
 
 [ApiController]
 [Authorize]

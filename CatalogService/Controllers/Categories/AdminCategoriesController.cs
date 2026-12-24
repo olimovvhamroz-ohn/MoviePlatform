@@ -6,14 +6,13 @@ using MoviePlatform.Application.CQRS.Category.Query;
 using MoviePlatform.Application.DTO.Request;
 using MoviePlatform.Application.DTO.Response;
 
-namespace MoviePlatform.Controllers;
+namespace MoviePlatform.Controllers.Categories;
 
 [ApiController]
-[Authorize]
-[Route("api/categories")]
-public class CategoriesController(IMediator mediator) : ControllerBase
+[Authorize(Roles = "Admin")]
+[Route("api/admin/categories")]
+public class AdminCategoriesController(IMediator mediator) : ControllerBase
 {
-    [Authorize(Roles = "Admin")]
     [HttpPost]
     public async Task<ActionResult<CategoryResponse>> Create(
         CategoryRequest request)
@@ -30,14 +29,6 @@ public class CategoriesController(IMediator mediator) : ControllerBase
         return Ok(await mediator.Send(new GetCategoryByIdQuery(id), cancellationToken));
     }
 
-    [HttpGet]
-    public async Task<ActionResult<List<CategoryResponse>>> GetAll(
-        int page = 1, int pageSize = 10, CancellationToken cancellationToken = default)
-    {
-        return Ok(await mediator.Send(new GetAllCategoriesQuery(page, pageSize), cancellationToken));
-    }
-
-    [Authorize(Roles = "Admin")]
     [HttpDelete("{id:long}")]
     public async Task<IActionResult> Delete(
         long id, CancellationToken cancellationToken)
@@ -45,5 +36,12 @@ public class CategoriesController(IMediator mediator) : ControllerBase
         await mediator.Send(new DeleteCategoryCommand(id), cancellationToken);
 
         return NoContent();
+    }
+
+    [HttpGet]
+    public async Task<ActionResult<List<CategoryResponse>>> GetAll(
+        int page = 1, int pageSize = 10, CancellationToken cancellationToken = default)
+    {
+        return Ok(await mediator.Send(new GetAllCategoriesQuery(page, pageSize), cancellationToken));
     }
 }

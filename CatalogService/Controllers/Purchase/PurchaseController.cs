@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using MoviePlatform.Application.CQRS.Purchase.Command;
 using MoviePlatform.Application.CQRS.Purchase.Query;
 
-namespace MoviePlatform.Controllers;
+namespace MoviePlatform.Controllers.Purchase;
 
 [ApiController]
 [Authorize]
