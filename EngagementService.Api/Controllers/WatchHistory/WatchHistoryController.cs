@@ -4,7 +4,7 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace EngagementService.Api.Controllers;
+namespace EngagementService.Api.Controllers.WatchHistory;
 
 [ApiController]
 [Route("api/watchHistory")]

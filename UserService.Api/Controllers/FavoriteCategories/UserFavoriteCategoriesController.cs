@@ -6,12 +6,12 @@ using UserService.Api.Application.CQRS.User.Command;
 using UserService.Api.Application.CQRS.User.Query;
 using UserService.Api.Domain.DTO.Request;
 
-namespace UserService.Api.Controller;
+namespace UserService.Api.Controllers.FavoriteCategories;
 
 [ApiController]
 [Route("api/favoriteCategories")]
 [Authorize]
-public class FavoriteCategoriesController(IMediator mediator) : ControllerBase
+public class UserFavoriteCategoriesController(IMediator mediator) : ControllerBase
 {
     private long GetUserId()
     {
@@ -42,15 +42,4 @@ public class FavoriteCategoriesController(IMediator mediator) : ControllerBase
             (new GetMyFavoriteCategories(userId), cancellationToken));
     }
     
-    [HttpGet("users-by-category/{categoryId:long}")]
-    public async Task<IActionResult> GetUsersByFavoriteCategory(
-        long categoryId,
-        CancellationToken cancellationToken)
-    {
-        var result = await mediator.Send(
-            new GetUsersByFavoriteCategoryQuery(categoryId),
-            cancellationToken);
-
-        return Ok(result);
-    }
 }

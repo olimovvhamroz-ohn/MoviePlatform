@@ -5,7 +5,7 @@ using UserService.Api.Application.CQRS.User.Command;
 using UserService.Api.Domain.DTO.Request;
 using UserService.Api.Domain.DTO.Response;
 
-namespace UserService.Api.Controller;
+namespace UserService.Api.Controllers.Authentication;
 
 [ApiController]
 [Route("api/Auth")]

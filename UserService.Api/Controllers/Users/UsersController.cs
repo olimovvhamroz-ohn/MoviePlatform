@@ -6,7 +6,7 @@ using UserService.Api.Application.CQRS.User.Query;
 using UserService.Api.Domain.DTO.Request;
 using UserService.Api.Domain.DTO.Response;
 
-namespace UserService.Api.Controller;
+namespace UserService.Api.Controllers.Users;
 
 [ApiController]
 [Route("api/users")]
@@ -17,9 +17,7 @@ public class UsersController(IMediator mediator) : ControllerBase
     {
         return Ok(await mediator.Send(new GetUserByIdQuery(id), cancellationToken));
     }
-
-   
-
+    
     [Authorize]
     [HttpPut("change-password")]
     public async Task<IActionResult> ChangePassword(

@@ -1,5 +1,4 @@
-﻿
-using System.Security.Claims;
+﻿using System.Security.Claims;
 using EngagementService.Api.Application.CQRS.Favorite.Command;
 using EngagementService.Api.Application.CQRS.Favorite.Query;
 using EngagementService.Api.Application.DTO.Request;
@@ -7,7 +6,7 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace EngagementService.Api.Controllers;
+namespace EngagementService.Api.Controllers.Favorite;
 
 [ApiController]
 [Route("api/favorites")]
