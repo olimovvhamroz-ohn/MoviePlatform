@@ -1,5 +1,4 @@
-﻿
-using System.Security.Claims;
+﻿using System.Security.Claims;
 using EngagementService.Api.Application.CQRS.Review.Command;
 using EngagementService.Api.Application.CQRS.Review.Query;
 using EngagementService.Api.Application.DTO.Request;
@@ -8,7 +7,7 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace EngagementService.Api.Controllers;
+namespace EngagementService.Api.Controllers.Reviews;
 
 [ApiController]
 [Route("api/reviews")]
