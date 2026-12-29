@@ -42,4 +42,18 @@ public class PurchaseController(IMediator mediator) : ControllerBase
         var result = await mediator.Send(new GetMyPurchasesQuery(userId), cancellationToken);
         return Ok(result);
     }
+    
+    [HttpPost("start/{movieId:long}")]
+    public async Task<IActionResult> StartMovie(
+        long movieId,
+        CancellationToken cancellationToken)
+    {
+        var userId = GetUserId();
+
+        var result = await mediator.Send(
+            new StartMovieCommand(movieId, userId),
+            cancellationToken);
+
+        return Ok(result);
+    }
 }

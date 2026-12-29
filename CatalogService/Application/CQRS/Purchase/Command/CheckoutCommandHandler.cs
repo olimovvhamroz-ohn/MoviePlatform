@@ -34,6 +34,19 @@ public class CheckoutCommandHandler(ApplicationContext context,ILogger<CheckoutC
             throw new ResourceNotFoundException("One or more movies were not found");
         }
         
+        var existingPurchase = await context.Purchase
+            .AnyAsync(x =>
+                    x.UserId == request.UserId &&
+                    movieIds.Contains(x.MovieId) &&
+                    x.ExpirationDate > DateTime.UtcNow,
+                cancellationToken);
+        
+        if (existingPurchase)
+        {
+            throw new ResourceNotFoundException(" you already have this movie");
+
+        }
+        
         var purchases = movies
             .Select(movie => PurchaseMapping.ToEntity(request.UserId, movie))
             .ToList();

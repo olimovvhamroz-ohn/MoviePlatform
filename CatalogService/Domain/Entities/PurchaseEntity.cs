@@ -6,5 +6,6 @@ public class PurchaseEntity:BaseEntity
     public long UserId { get; set; }
     public Decimal Price { get; set; }
     public DateTime PurchaseDate { get; set; }
-    public DateTime? ExpirationDate { get; set; }
+    public DateTime ExpirationDate { get; set; }
+    public DateTime? StartedAt { get; set; }
 }
