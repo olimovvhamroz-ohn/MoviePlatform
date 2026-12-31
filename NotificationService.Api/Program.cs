@@ -9,6 +9,7 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddMassTransit(x =>
 {
+    x.AddConsumer<PasswordChangeVerificationConsumer>();
     x.AddConsumer<MovieCreatedEventConsumer>();
 
     x.UsingRabbitMq((context, cfg) =>
@@ -28,6 +29,11 @@ builder.Services.AddMassTransit(x =>
         cfg.ReceiveEndpoint("movie-created-queue", e =>
         {
             e.ConfigureConsumer<MovieCreatedEventConsumer>(context);
+        });
+        
+        cfg.ReceiveEndpoint("password-change-verification-queue", e =>
+        {
+            e.ConfigureConsumer<PasswordChangeVerificationConsumer>(context);
         });
     });
 });

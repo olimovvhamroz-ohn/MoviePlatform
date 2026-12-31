@@ -10,4 +10,7 @@ public class UserEntity : BaseEntity
     public required DateOnly BirthDate { get; set; }
     public Role Role { get; set; } = Role.Admin;
     public bool IsBlocked { get; set; }
+    public string? PasswordChangeCodeHash { get; set; }
+
+    public DateTime? PasswordChangeCodeExpiresAt { get; set; }
 }
