@@ -7,13 +7,16 @@ public class PurchaseMapping
 {
     public static PurchaseEntity ToEntity( long userId,MovieEntity entity)
     {
+        var now = DateTime.UtcNow;
+        
         return new PurchaseEntity
         {
+            UserId = userId,
             MovieId = entity.Id,
             Price = entity.Price,
-            PurchaseDate = DateTime.UtcNow,
-            ExpirationDate = null,
-            UserId = userId,
+            PurchaseDate =now,
+            ExpirationDate = now.AddDays(30),
+            StartedAt = null
         };
     }
 
