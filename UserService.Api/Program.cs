@@ -1,4 +1,5 @@
 using System.Text;
+using MassTransit;
 using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
@@ -55,7 +56,20 @@ builder.Services.AddMediatR(config => { config.RegisterServicesFromAssembly(type
 
 var jwtKey = builder.Configuration["Jwt:SecretKey"]
              ?? throw new InvalidOperationException("JWT SecretKey is missing");
+// RabbitMQ
+builder.Services.AddMassTransit(x =>
+{
+    x.UsingRabbitMq((context, cfg) =>
+    {
+        var rabbitMq = builder.Configuration.GetSection("RabbitMq");
 
+        cfg.Host(rabbitMq["Host"], "/", h =>
+        {
+            h.Username(rabbitMq["Username"]!);
+            h.Password(rabbitMq["Password"]!);
+        });
+    });
+});
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
