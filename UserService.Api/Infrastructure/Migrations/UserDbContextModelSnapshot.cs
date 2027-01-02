@@ -102,6 +102,10 @@ namespace UserService.Api.Migrations
                     b.Property<string>("PasswordChangeCodeHash")
                         .HasColumnType("text");
 
+                    b.Property<string>("PhoneNumber")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<int>("Role")
                         .HasColumnType("integer");
 
