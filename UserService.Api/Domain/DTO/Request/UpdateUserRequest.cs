@@ -2,6 +2,7 @@
 
 public class UpdateUserRequest
 {
-    public required string Name { get; set; }
-    public required DateOnly BirthDate { get; set; }
+    public  string? Name { get; set; }
+    public string? PhoneNumber { get; set; }
+    public DateOnly? BirthDate { get; set; }
 }

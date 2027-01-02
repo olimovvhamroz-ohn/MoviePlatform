@@ -32,7 +32,7 @@ public class AdminUserController(IMediator mediator) : ControllerBase
         CancellationToken cancellationToken)
     {
         var result = await mediator.Send(
-            new UpdateUserCommand(id, request.Name, request.BirthDate),
+            new UpdateUserCommand(id, request),
             cancellationToken);
 
         return Ok(result);
